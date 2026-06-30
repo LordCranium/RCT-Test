@@ -31,6 +31,31 @@ body {
     z-index: 10;
 }
 
+/* --- UPDATED NAVBAR --- */
+.navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    padding: 2rem 4%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 10;
+    
+    /* Smooth slide-and-fade transition */
+    transition: transform 0.5s cubic-bezier(0.25, 1, 0.5, 1), opacity 0.4s ease;
+    transform: translateY(0);
+    opacity: 1;
+}
+
+/* --- NEW HIDDEN STATE CLASS --- */
+/* JavaScript will dynamically add this class when the user scrolls down */
+.navbar-hidden {
+    transform: translateY(-100%);
+    opacity: 0;
+}
+
 /* --- UPDATED NAVBAR LOGO STYLES --- */
 .logo-wrapper {
     display: flex;
@@ -323,52 +348,84 @@ body {
     transform: translateX(4px);
 }
 
-/* --- MOBILE RESPONSIVENESS --- */
+/* --- MOBILE SIZING (TAP TO EXPAND) --- */
 @media (max-width: 768px) {
     body {
+        /* Allow normal scrolling by default so they can see the footer */
         overflow-y: auto; 
     }
 
     .stripe-grid {
-        flex-direction: column;
-        height: auto;
+        flex-direction: column; 
+        height: auto; /* Allow the grid to take up natural space */
     }
 
     .stripe-col {
-        height: 40vh;
-        padding: 4rem 2rem;
+        border-right: none;
+        border-bottom: 1px solid var(--border-color);
+        padding: 2rem; 
+        flex-direction: row; 
+        align-items: center;
+        justify-content: flex-start;
+        gap: 1.5rem;
+        height: 18vh; /* Distinct, scrollable tap bands */
+        transition: var(--transition);
     }
 
-    .hero-headline {
-        top: 10vh;
-        font-size: 2.2rem;
+    .col-title {
+        position: static; 
+        margin-top: 0;
+        font-size: 1.3rem;
+        opacity: 0.8;
     }
 
-    .stripe-grid:hover .stripe-col:hover {
-        flex: 1; 
-        padding-left: 2rem;
+    .col-content {
+        display: none; 
+    }
+
+    /* --- NEW CLICK-TRIGGERED ACTIONS --- */
+
+    /* 1. When a column has the '.is-expanded' class, force it to fill the screen */
+    .stripe-col.is-expanded {
+        flex-grow: 1;
+        height: 100vh; /* Expands to match the exact device height */
+        flex-direction: column; 
+        justify-content: center;
+        align-items: flex-start;
+        position: fixed; /* Locks it over the screen so the user can't scroll away mid-read */
+        top: 0;
+        left: 0;
+        width: 100%;
+        z-index: 8;
+    }
+
+    /* Reveal the hidden rich description text inside the active tab */
+    .stripe-col.is-expanded .col-content {
+        display: flex;
+        opacity: 1;
+        visibility: visible;
+        margin-top: 1.5rem;
     }
     
-    .stripe-grid:hover .stripe-col:not(:hover) {
-        flex: 1;
-        opacity: 1;
-        padding: 4rem 2rem;
-        pointer-events: auto;
-    }
-
-    .col-content p {
+    .stripe-col.is-expanded .col-content p {
         display: block;
-        opacity: 0.7;
-        transform: none;
+        opacity: 0.9;
     }
 
-    .sticky-footer {
-        position: relative; 
-        grid-template-columns: 1fr;
-        gap: 2rem;
-        padding: 3rem 2rem;
-        background-color: #1A1A1A;
+    /* Make the default inline title disappear during active takeover */
+    .stripe-col.is-expanded .col-title {
+        display: none;
     }
+
+    /* 2. Hide all the neighboring stripes when one is actively expanded */
+    .grid-active .stripe-col:not(.is-expanded) {
+        height: 0;
+        padding: 0;
+        opacity: 0;
+        border-bottom: none;
+        pointer-events: none;
+    }
+}
     
    
 @/* --- NEW ANIMATION KEYFRAMES --- */

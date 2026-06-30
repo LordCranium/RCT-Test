@@ -137,7 +137,7 @@ We will be launching a new website later in the year – but in the meantime the
                 <div class="col-title">Rowner</div>
                 <div class="col-content">
                     <h3>Rowner</h3>
-                    <p>A truly unique neighbourhood with roots in the armed forces and branching out to the modern day</p>
+                    <p>A tulry unique neighbour hood with rootsi nthe armed forces and branching out to the modenr day</p>
                 </div>
             </div>
         </div>
@@ -173,6 +173,66 @@ We will be launching a new website later in the year – but in the meantime the
             </ul>
         </div>
     </footer>
+
+<script>
+    let lastScrollTop = 0;
+    const navbar = document.querySelector('.navbar');
+
+    // Listen for scroll or wheel events
+    window.addEventListener('wheel', function(event) {
+        if (event.deltaY > 0) {
+            // User scrolled DOWN - hide the navbar
+            navbar.classList.add('navbar-hidden');
+        } else if (event.deltaY < 0) {
+            // User scrolled UP - reveal the navbar
+            navbar.classList.remove('navbar-hidden');
+        }
+    });
+
+    // Mobile Touch Support (Swiping up/down)
+    let touchStartKey = 0;
+    window.addEventListener('touchstart', e => {
+        touchStartKey = e.touches[0].clientY;
+    });
+    
+    window.addEventListener('touchmove', e => {
+        let touchEndKey = e.touches[0].clientY;
+        if (touchStartKey > touchEndKey + 5) {
+            // Swiped Down -> Hide
+            navbar.classList.add('navbar-hidden');
+        } else if (touchStartKey < touchEndKey - 5) {
+            // Swiped Up -> Show
+            navbar.classList.remove('navbar-hidden');
+        }
+    });
+</script>
+
+<script>
+    // Target all your stripe columns
+    const columns = document.querySelectorAll('.stripe-col');
+    const grid = document.querySelector('.stripe-grid');
+
+    columns.forEach(col => {
+        col.addEventListener('click', function(e) {
+            // Check if we are on a mobile screen size
+            if (window.innerWidth <= 768) {
+                
+                // If the clicked column is already open, close it
+                if (this.classList.contains('is-expanded')) {
+                    this.classList.remove('is-expanded');
+                    grid.classList.remove('grid-active');
+                } else {
+                    // Otherwise, close any other open columns first
+                    columns.forEach(c => c.classList.remove('is-expanded'));
+                    
+                    // Open this specific column
+                    this.classList.add('is-expanded');
+                    grid.classList.add('grid-active');
+                }
+            }
+        });
+    });
+</script>
 
 </body>
 </html>
