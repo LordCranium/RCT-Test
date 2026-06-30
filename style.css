@@ -1,0 +1,382 @@
+/* --- RESET & VARIABLES --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --bg-light: #FAFAFA;
+    --border-color: rgba(250, 250, 250, 0.12);
+    --transition: all 0.8s cubic-bezier(0.25, 1, 0.3, 1);
+}
+
+body {
+    background-color: #1A1A1A;
+    color: var(--bg-light);
+    font-family: 'Work Sans', sans-serif;
+    overflow: hidden;
+}
+
+/* --- NAVBAR WITH SVG LOGO --- */
+.navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    padding: 2rem 4%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 10;
+}
+
+/* --- UPDATED NAVBAR LOGO STYLES --- */
+.logo-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 1rem; /* Adjust this value to add more or less space between the image and text */
+    cursor: pointer;
+}
+
+.logo-image-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;  /* Sets the explicit width of your logo space */
+    height: 40px; /* Sets the explicit height of your logo space */
+}
+
+.logo-img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain; /* Prevents your image logo from stretching or distorting */
+    transition: transform 0.6s ease;
+}
+
+/* Subtle premium micro-interaction on hover */
+.logo-wrapper:hover .logo-img {
+    transform: scale(1.08); /* Gently pops the logo forward when hovered */
+}
+
+.logo-text {
+    font-family: 'montserrat', sans-serif;
+    font-weight: 800;
+    font-size: 1.5rem;
+    letter-spacing: -1px;
+    color: var(--bg-light);
+}
+
+.nav-links a {
+    color: var(--bg-light);
+    text-decoration: none;
+    margin-left: 2rem;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    opacity: 0.7;
+    transition: opacity 0.3s ease;
+}
+
+.nav-links a:hover {
+    opacity: 1;
+}
+
+/* --- HERO CONTAINER --- */
+.hero-container {
+    position: relative;
+    height: 100vh;
+    width: 100%;
+}
+
+.hero-headline {
+    position: absolute;
+    left: 4%;
+    top: 30%;
+    z-index: 5;
+    font-family: 'montserrat', sans-serif;
+    font-weight: 800;
+    font-size: clamp(2.5rem, 6vw, 6rem);
+    line-height: 0.9;
+    letter-spacing: -2px;
+    pointer-events: none; 
+    
+    /* --- NEW CODE TO ENABLE FADING --- */
+    opacity: 1;
+    visibility: visible;
+    transition: opacity 0.4s ease-in-out, visibility 0.4s ease-in-out;
+}
+
+/* --- THE VANISHING TRIGGER --- */
+/* When the user hovers over the stripe-grid container, find the headline and hide it instantly */
+.stripe-grid:hover ~ .hero-headline,
+.stripe-grid:hover + .hero-headline,
+.hero-container:has(.stripe-col:hover) .hero-headline {
+    opacity: 0;
+    visibility: hidden;
+}
+
+/* --- THE FLEX STRIPE GRID --- */
+.stripe-grid {
+    display: flex;
+    width: 100%;
+    height: 100vh;
+    transition: var(--transition);
+}
+
+.stripe-col {
+    flex: 1;
+    position: relative;
+    border-right: 1px solid var(--border-color);
+    padding: 15vh 3rem 16rem 3rem; /* Increased padding to safely clear the taller footer */
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    cursor: pointer;
+    transition: var(--transition);
+    overflow: auto;
+}
+
+.stripe-col:last-child {
+    border-right: none;
+}
+
+/* --- UNIQUE COLUMN COLORS --- */
+.stripe-col:nth-child(1) { background-color: #15572E; } 
+.stripe-col:nth-child(2) { background-color: #71BE45; } 
+.stripe-col:nth-child(3) { background-color: #F9A02C; } 
+.stripe-col:nth-child(4) { background-color: #0AADA1; } 
+.stripe-col:nth-child(5) { background-color: #0AADA1; } 
+
+.col-num {
+    font-size: 1.1rem;
+    opacity: 0.4;
+    font-weight: 300;
+    transition: var(--transition);
+}
+
+/* --- DEFAULT COLUMN TITLE --- */
+.col-title {
+    font-family: 'montserrat', sans-serif;
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-top: 2rem;
+    opacity: 0.6;
+    color: var(--bg-light);
+    
+    /* Smooth fade behavior */
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+/* --- THE VANISHING MECHANICS --- */
+
+/* 1. When a specific column is hovered, hide its default title instantly */
+.stripe-col:hover .col-title {
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.15s ease, visibility 0.15s ease; /* Snappy disappear */
+}
+
+/* 2. When the grid is hovered, fade out the titles of the unhovered columns too */
+.stripe-grid:hover .stripe-col:not(:hover) .col-title {
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.2s ease;
+}
+/* 1. Default State: Content is completely invisible and hidden */
+.col-content {
+    max-width: 400px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    
+    /* Strict hidden properties */
+    opacity: 0;
+    visibility: hidden;
+    
+    /* Lightning fast exit so it disappears the millisecond you mouse away */
+    transition: opacity 0.15s ease, visibility 0.15s ease;
+}
+
+.col-content h3 {
+    font-family: 'montserrat', sans-serif;
+    font-size: 2rem;
+    margin-bottom: 0.5rem;
+    color: var(--bg-light);
+    transition: font-size 0.4s ease;
+}
+
+.col-content p {
+    font-size: 1rem;
+    line-height: 1.6;
+    color: var(--bg-light);
+    opacity: 0.8;
+}
+
+/* 2. Rollover State: ONLY reveal content when THIS specific column is active */
+.stripe-col:hover .col-content {
+    opacity: 1;
+    visibility: visible;
+    
+    /* Smooth fade in, with a tiny delay so the column finishes expanding first */
+    transition: opacity 0.4s ease-in-out 0.3s, visibility 0.4s ease-in-out 0.3s;
+}
+
+.stripe-col:hover .col-content h3 {
+    font-size: 3rem; /* Dynamic grow text */
+}
+
+/* 3. Safety Net: Explicitly make sure columns that are NOT hovered force their text to hide */
+.stripe-grid:hover .stripe-col:not(:hover) .col-content {
+    opacity: 0 !important;
+    visibility: hidden !important;
+}
+
+/* --- FULL SCREEN INTERACTION STATE --- */
+.stripe-grid:hover .stripe-col:hover {
+    flex: 100;
+    padding-left: 6%;
+}
+
+.stripe-grid:hover .stripe-col:not(:hover) {
+    flex: 0;
+    padding: 15vh 0 16rem 0;
+    border-right: 1px solid transparent;
+    opacity: 0;
+    pointer-events: none;
+}
+
+ .stripe-col:hover .col-content {
+    opacity: 1;
+    visibility: visible;
+    
+    /* Smoother, slightly slower transition on the way in */
+    transition: opacity 0.5s ease-in-out 0.2s, visibility 0.5s ease-in-out 0.2s;
+}
+
+.stripe-col:hover .col-content h3 {
+    font-size: 3rem; /* Still grows slightly for that premium dynamic feel */
+}
+
+/*---.stripe-col:hover .col-num {
+    opacity: 0.9;
+}
+
+.stripe-col:hover .col-content h3 {
+    font-size: 3rem;
+    opacity: 1;
+}
+
+.stripe-col:hover .col-content p {
+    opacity: 1;
+    transform: translateY(0);
+    transition-delay: 0.2s;
+}---*/
+
+/* --- NEW 3-COLUMN STICKY FOOTER --- */
+.sticky-footer {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    padding: 2.5rem 4%;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr); /* Forms perfect structural alignment lines */
+    gap: 2rem;
+    z-index: 10;
+    border-top: 1px solid var(--border-color);
+    background-color: rgba(26, 26, 26, 0.4); 
+    backdrop-filter: blur(15px); 
+    -webkit-backdrop-filter: blur(15px);
+}
+
+.footer-title {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 1rem;
+    color: #FEF4E1(--bg-light);
+    opacity: 0.9;
+}
+
+.footer-list {
+    list-style: none;
+}
+
+.footer-list li {
+    margin-bottom: 0.4rem;
+}
+
+.footer-list a {
+    color: var(--bg-light);
+    text-decoration: none;
+    font-size: 0.9rem;
+    opacity: 0.5;
+    display: inline-block;
+    transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+/* Premium micro-interaction: nudge right on hover */
+.footer-list a:hover {
+    opacity: 1;
+    transform: translateX(4px);
+}
+
+/* --- MOBILE RESPONSIVENESS --- */
+@media (max-width: 768px) {
+    body {
+        overflow-y: auto; 
+    }
+
+    .stripe-grid {
+        flex-direction: column;
+        height: auto;
+    }
+
+    .stripe-col {
+        height: 40vh;
+        padding: 4rem 2rem;
+    }
+
+    .hero-headline {
+        top: 10vh;
+        font-size: 2.2rem;
+    }
+
+    .stripe-grid:hover .stripe-col:hover {
+        flex: 1; 
+        padding-left: 2rem;
+    }
+    
+    .stripe-grid:hover .stripe-col:not(:hover) {
+        flex: 1;
+        opacity: 1;
+        padding: 4rem 2rem;
+        pointer-events: auto;
+    }
+
+    .col-content p {
+        display: block;
+        opacity: 0.7;
+        transform: none;
+    }
+
+    .sticky-footer {
+        position: relative; 
+        grid-template-columns: 1fr;
+        gap: 2rem;
+        padding: 3rem 2rem;
+        background-color: #1A1A1A;
+    }
+    
+   
+@/* --- NEW ANIMATION KEYFRAMES --- */
+@keyframes fadeOutHeadline {
+    0% {
+        opacity: 1;
+    }
+    100% {
+        opacity: 0;
+        visibility: hidden; /* Ensures the element is completely ignored by the browser after fading */
+    }
