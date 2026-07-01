@@ -350,27 +350,70 @@ body {
 
 /* --- FIXED MOBILE SIZING (TAP TO EXPAND) --- */
 @media (max-width: 768px) {
+    .hero-headline {
+        display: none; /* Safely removes the giant overlapping text from mobile views */
+    }
+    @media (max-width: 768px) {
+    /* 1. Reset body and main container to allow normal page scrolling */
     body {
-        /* Allow normal scrolling by default so they can see the footer */
-        overflow-y: auto; 
+        overflow-y: auto !important; 
+    }
+    
+    .hero-container {
+        height: auto; /* Let the container scale down to fit its contents naturally */
+        min-height: 100vh;
+        padding-top: 80px; /* Pushes content down so it doesn't hide under the fixed navbar */
+        padding-bottom: 350px; /* Pushes content up so it doesn't hide under the fixed footer */
     }
 
-    .stripe-grid {
-        flex-direction: column; 
-        height: auto; /* Allow the grid to take up natural space */
+    /* 2. Turn off fixed positioning for the footer on mobile so it sits at the bottom of the page */
+    .sticky-footer {
+        position: relative; /* It will now sit naturally at the bottom when you scroll down */
+        grid-template-columns: 1fr; /* Stack the 3 columns vertically on mobile instead of squeezing them side-by-side */
+        gap: 1.5rem;
+        padding: 3rem 2rem;
+    }
+}
+    @media (max-width: 768px) {
+    .navbar {
+        padding: 1rem 4%;
+        background-color: #1A1A1A; /* Gives navbar a solid background so the stripes don't bleed through */
     }
 
+    .nav-links {
+        display: flex;
+        gap: 0.8rem;
+    }
+
+    .nav-links a {
+        margin-left: 0; /* Clear desktop margin spacing */
+        font-size: 0.75rem;
+    }
+    
+    .logo-text {
+        font-size: 1.1rem; /* Scale down your logo title slightly so it fits on one line */
+    }
+}
+    
     .stripe-col {
         border-right: none;
         border-bottom: 1px solid var(--border-color);
         padding: 2rem; 
-        flex-direction: row; 
+        
+        /* Changed to a CSS grid to force strict vertical columns */
+        display: grid;
+        grid-template-columns: 40px 1fr; /* Column 1 (number) is fixed at 40px, Column 2 (title) takes the rest */
         align-items: center;
-        justify-content: flex-start;
+        
         gap: 1.5rem;
-        height: 18vh; /* Distinct, scrollable tap bands */
+        height: 18vh; 
         transition: var(--transition);
-        overflow: hidden; /* Prevent text spilling out when collapsed */
+        overflow: hidden; 
+    }
+
+    .col-num {
+        /* This will now sit perfectly inside the 40px track */
+        text-align: left;
     }
 
     .col-title {
@@ -378,11 +421,13 @@ body {
         margin-top: 0;
         font-size: 1.3rem;
         opacity: 0.8;
+        
+        /* Forces the title to align strictly to the left of its grid track */
+        text-align: left; 
     }
-
-    .col-content {
-        display: none; 
-    }
+    
+    /* ... (Keep your .stripe-col.is-expanded and other rules the same) ... */
+}
 
     /* --- FIXED CLICK-TRIGGERED ACTIONS --- */
 
