@@ -1,4 +1,4 @@
-/* --- RESET & VARIABLES --- */
+/* --- RESET & GLOBAL VARIABLES --- */
 * {
     margin: 0;
     padding: 0;
@@ -15,10 +15,10 @@ body {
     background-color: #1A1A1A;
     color: var(--bg-light);
     font-family: 'Work Sans', sans-serif;
-    overflow: hidden;
+    overflow: hidden; /* Prevent desktop window clipping issues */
 }
 
-/* --- NAVBAR WITH SVG LOGO --- */
+/* --- SCROLLING NAVIGATION MANAGEMENT --- */
 .navbar {
     position: fixed;
     top: 0;
@@ -29,38 +29,20 @@ body {
     justify-content: space-between;
     align-items: center;
     z-index: 10;
-}
-
-/* --- UPDATED NAVBAR --- */
-.navbar {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    padding: 2rem 4%;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    z-index: 10;
-    
-    /* Smooth slide-and-fade transition */
     transition: transform 0.5s cubic-bezier(0.25, 1, 0.5, 1), opacity 0.4s ease;
     transform: translateY(0);
     opacity: 1;
 }
 
-/* --- NEW HIDDEN STATE CLASS --- */
-/* JavaScript will dynamically add this class when the user scrolls down */
 .navbar-hidden {
     transform: translateY(-100%);
     opacity: 0;
 }
 
-/* --- UPDATED NAVBAR LOGO STYLES --- */
 .logo-wrapper {
     display: flex;
     align-items: center;
-    gap: 1rem; /* Adjust this value to add more or less space between the image and text */
+    gap: 1rem;
     cursor: pointer;
 }
 
@@ -68,28 +50,26 @@ body {
     display: flex;
     align-items: center;
     justify-content: center;
-    width: 40px;  /* Sets the explicit width of your logo space */
-    height: 40px; /* Sets the explicit height of your logo space */
+    width: 40px;
+    height: 40px;
 }
 
 .logo-img {
     width: 100%;
     height: 100%;
-    object-fit: contain; /* Prevents your image logo from stretching or distorting */
+    object-fit: contain;
     transition: transform 0.6s ease;
 }
 
-/* Subtle premium micro-interaction on hover */
 .logo-wrapper:hover .logo-img {
-    transform: scale(1.08); /* Gently pops the logo forward when hovered */
+    transform: scale(1.08);
 }
 
 .logo-text {
-    font-family: 'montserrat', sans-serif;
+    font-family: 'Syne', sans-serif;
     font-weight: 800;
     font-size: 1.5rem;
     letter-spacing: -1px;
-    color: var(--bg-light);
 }
 
 .nav-links a {
@@ -107,7 +87,7 @@ body {
     opacity: 1;
 }
 
-/* --- HERO CONTAINER --- */
+/* --- HERO BLOCK CONTAINER --- */
 .hero-container {
     position: relative;
     height: 100vh;
@@ -125,15 +105,12 @@ body {
     line-height: 0.9;
     letter-spacing: -2px;
     pointer-events: none; 
-    
-    /* --- NEW CODE TO ENABLE FADING --- */
     opacity: 1;
     visibility: visible;
     transition: opacity 0.4s ease-in-out, visibility 0.4s ease-in-out;
 }
 
-/* --- THE VANISHING TRIGGER --- */
-/* When the user hovers over the stripe-grid container, find the headline and hide it instantly */
+/* Fade out headline instantly when interaction with columns begins */
 .stripe-grid:hover ~ .hero-headline,
 .stripe-grid:hover + .hero-headline,
 .hero-container:has(.stripe-col:hover) .hero-headline {
@@ -141,7 +118,7 @@ body {
     visibility: hidden;
 }
 
-/* --- THE FLEX STRIPE GRID --- */
+/* --- DYNAMIC VISUAL GRID --- */
 .stripe-grid {
     display: flex;
     width: 100%;
@@ -153,78 +130,59 @@ body {
     flex: 1;
     position: relative;
     border-right: 1px solid var(--border-color);
-    padding: 15vh 3rem 16rem 3rem; /* Increased padding to safely clear the taller footer */
+    padding: 15vh 3rem 16rem 3rem;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
     cursor: pointer;
     transition: var(--transition);
-    overflow: auto;
+    overflow: hidden;
 }
 
 .stripe-col:last-child {
     border-right: none;
 }
 
-/* --- UNIQUE COLUMN COLORS --- */
-.stripe-col:nth-child(1) { background-color: #15572E; } 
-.stripe-col:nth-child(2) { background-color: #71BE45; } 
-.stripe-col:nth-child(3) { background-color: #F9A02C; } 
-.stripe-col:nth-child(4) { background-color: #0AADA1; } 
-.stripe-col:nth-child(5) { background-color: #0AADA1; } 
+/* Architectural Micro Color Assignments */
+.stripe-col:nth-child(1) { background-color: #1E232A; } 
+.stripe-col:nth-child(2) { background-color: #2C3531; } 
+.stripe-col:nth-child(3) { background-color: #3F2B2F; } 
+.stripe-col:nth-child(4) { background-color: #C85A32; } 
+.stripe-col:nth-child(5) { background-color: #8C7863; } 
 
 .col-num {
     font-size: 1.1rem;
     opacity: 0.4;
     font-weight: 300;
-    transition: var(--transition);
 }
 
-/* --- DEFAULT COLUMN TITLE --- */
+/* Resting Static Column Titles */
 .col-title {
-    font-family: 'montserrat', sans-serif;
+    font-family: 'Syne', sans-serif;
     font-size: 1.5rem;
     font-weight: 700;
-    margin-top: 2rem;
-    opacity: 0.6;
     color: var(--bg-light);
-    
-    /* Smooth fade behavior */
-    transition: opacity 0.3s ease, visibility 0.3s ease;
+    opacity: 0.6;
+    position: absolute;
+    bottom: 16rem;
+    left: 3rem;
+    transition: opacity 0.3s ease, visibility 0.3s ease, transform 0.3s ease;
+    transform: translateY(0);
 }
 
-/* --- THE VANISHING MECHANICS --- */
-
-/* 1. When a specific column is hovered, hide its default title instantly */
-.stripe-col:hover .col-title {
-    opacity: 0;
-    visibility: hidden;
-    transition: opacity 0.15s ease, visibility 0.15s ease; /* Snappy disappear */
-}
-
-/* 2. When the grid is hovered, fade out the titles of the unhovered columns too */
-.stripe-grid:hover .stripe-col:not(:hover) .col-title {
-    opacity: 0;
-    visibility: hidden;
-    transition: opacity 0.2s ease;
-}
-/* 1. Default State: Content is completely invisible and hidden */
+/* Hover Content Container Mechanics */
 .col-content {
     max-width: 400px;
     display: flex;
     flex-direction: column;
     justify-content: flex-end;
-    
-    /* Strict hidden properties */
     opacity: 0;
     visibility: hidden;
-    
-    /* Lightning fast exit so it disappears the millisecond you mouse away */
     transition: opacity 0.15s ease, visibility 0.15s ease;
 }
 
 .col-content h3 {
-    font-family: 'montserrat', sans-serif;
+    font-family: 'Syne', sans-serif;
     font-size: 2rem;
     margin-bottom: 0.5rem;
     color: var(--bg-light);
@@ -238,26 +196,7 @@ body {
     opacity: 0.8;
 }
 
-/* 2. Rollover State: ONLY reveal content when THIS specific column is active */
-.stripe-col:hover .col-content {
-    opacity: 1;
-    visibility: visible;
-    
-    /* Smooth fade in, with a tiny delay so the column finishes expanding first */
-    transition: opacity 0.4s ease-in-out 0.3s, visibility 0.4s ease-in-out 0.3s;
-}
-
-.stripe-col:hover .col-content h3 {
-    font-size: 3rem; /* Dynamic grow text */
-}
-
-/* 3. Safety Net: Explicitly make sure columns that are NOT hovered force their text to hide */
-.stripe-grid:hover .stripe-col:not(:hover) .col-content {
-    opacity: 0 !important;
-    visibility: hidden !important;
-}
-
-/* --- FULL SCREEN INTERACTION STATE --- */
+/* --- INTERACTIVE ANIMATION DESKTOP ENGINE --- */
 .stripe-grid:hover .stripe-col:hover {
     flex: 100;
     padding-left: 6%;
@@ -271,34 +210,34 @@ body {
     pointer-events: none;
 }
 
- .stripe-col:hover .col-content {
+/* Toggle Views dynamically on Desktop Rollover */
+.stripe-col:hover .col-title {
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-10px);
+}
+
+.stripe-grid:hover .stripe-col:not(:hover) .col-title {
+    opacity: 0;
+    visibility: hidden;
+}
+
+.stripe-col:hover .col-content {
     opacity: 1;
     visibility: visible;
-    
-    /* Smoother, slightly slower transition on the way in */
-    transition: opacity 0.5s ease-in-out 0.2s, visibility 0.5s ease-in-out 0.2s;
-}
-
-.stripe-col:hover .col-content h3 {
-    font-size: 3rem; /* Still grows slightly for that premium dynamic feel */
-}
-
-/*---.stripe-col:hover .col-num {
-    opacity: 0.9;
+    transition: opacity 0.4s ease-in-out 0.3s, visibility 0.4s ease-in-out 0.3s;
 }
 
 .stripe-col:hover .col-content h3 {
     font-size: 3rem;
-    opacity: 1;
 }
 
-.stripe-col:hover .col-content p {
-    opacity: 1;
-    transform: translateY(0);
-    transition-delay: 0.2s;
-}---*/
+.stripe-grid:hover .stripe-col:not(:hover) .col-content {
+    opacity: 0 !important;
+    visibility: hidden !important;
+}
 
-/* --- NEW 3-COLUMN STICKY FOOTER --- */
+/* --- STRUCTURAL THREE COLUMN FOOTER --- */
 .sticky-footer {
     position: fixed;
     bottom: 0;
@@ -306,7 +245,7 @@ body {
     width: 100%;
     padding: 2.5rem 4%;
     display: grid;
-    grid-template-columns: repeat(3, 1fr); /* Forms perfect structural alignment lines */
+    grid-template-columns: repeat(3, 1fr);
     gap: 2rem;
     z-index: 10;
     border-top: 1px solid var(--border-color);
@@ -316,12 +255,12 @@ body {
 }
 
 .footer-title {
-    font-family: 'Montserrat', sans-serif;
+    font-family: 'Syne', sans-serif;
     font-size: 0.85rem;
     text-transform: uppercase;
     letter-spacing: 2px;
     margin-bottom: 1rem;
-    color: #FEF4E1(--bg-light);
+    color: var(--bg-light);
     opacity: 0.9;
 }
 
@@ -342,82 +281,75 @@ body {
     transition: transform 0.3s ease, opacity 0.3s ease;
 }
 
-/* Premium micro-interaction: nudge right on hover */
 .footer-list a:hover {
     opacity: 1;
     transform: translateX(4px);
 }
 
-/* --- MOBILE SIZING (TAP TO EXPAND) --- */
+/* --- MOBILE LAYOUT ARCHITECTURE --- */
 @media (max-width: 768px) {
     body {
-        /* Allow normal scrolling by default so they can see the footer */
-        overflow-y: auto; 
+        overflow-y: auto; /* Restores normal scrolling workflow */
     }
 
     .stripe-grid {
-        flex-direction: column; 
-        height: auto; /* Allow the grid to take up natural space */
+        flex-direction: column;
+        height: auto;
     }
 
     .stripe-col {
         border-right: none;
         border-bottom: 1px solid var(--border-color);
-        padding: 2rem; 
-        flex-direction: row; 
+        padding: 2rem;
+        flex-direction: row;
         align-items: center;
         justify-content: flex-start;
         gap: 1.5rem;
-        height: 18vh; /* Distinct, scrollable tap bands */
+        height: 18vh;
         transition: var(--transition);
     }
 
     .col-title {
-        position: static; 
+        position: static;
         margin-top: 0;
         font-size: 1.3rem;
         opacity: 0.8;
     }
 
     .col-content {
-        display: none; 
+        display: none;
     }
 
-    /* --- NEW CLICK-TRIGGERED ACTIONS --- */
-
-    /* 1. When a column has the '.is-expanded' class, force it to fill the screen */
+    /* JavaScript Tap Override States for Mobile Views */
     .stripe-col.is-expanded {
         flex-grow: 1;
-        height: 100vh; /* Expands to match the exact device height */
-        flex-direction: column; 
+        height: 100vh;
+        flex-direction: column;
         justify-content: center;
         align-items: flex-start;
-        position: fixed; /* Locks it over the screen so the user can't scroll away mid-read */
+        position: fixed;
         top: 0;
         left: 0;
         width: 100%;
         z-index: 8;
     }
 
-    /* Reveal the hidden rich description text inside the active tab */
     .stripe-col.is-expanded .col-content {
         display: flex;
         opacity: 1;
         visibility: visible;
         margin-top: 1.5rem;
     }
-    
+
     .stripe-col.is-expanded .col-content p {
         display: block;
         opacity: 0.9;
     }
 
-    /* Make the default inline title disappear during active takeover */
     .stripe-col.is-expanded .col-title {
         display: none;
     }
 
-    /* 2. Hide all the neighboring stripes when one is actively expanded */
     .grid-active .stripe-col:not(.is-expanded) {
         height: 0;
         padding: 0;
@@ -425,15 +357,14 @@ body {
         border-bottom: none;
         pointer-events: none;
     }
+
+    .hero-headline {
+        top: 12vh;
+        left: 2rem;
+        font-size: 2rem;
+    }
+
+    .sticky-footer {
+        display: none; /* Blurs out to keep full-frame experience on tight displays */
+    }
 }
-    
-   
-@/* --- NEW ANIMATION KEYFRAMES --- */
-@keyframes fadeOutHeadline {
-    0% {
-        opacity: 1;
-    }
-    100% {
-        opacity: 0;
-        visibility: hidden; /* Ensures the element is completely ignored by the browser after fading */
-    }
